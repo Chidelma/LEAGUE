@@ -108,6 +108,10 @@ bun run test:browser
 | `scripts/yckr.ts` | calls `yckr` with your local builds |
 | `scripts/duvay.mjs` | builds the DuVay files in `client/shared/assets/duvay` (`bun run duvay`) |
 
+## State
+
+This is a finished example, not a product. All five routes and the page work, and the tests above pass on macOS. It has no sign-in and no data store, and nothing deploys it. Linux and Windows are not tested. The tools it needs have no release yet, so you build them from source.
+
 ## Contribute
 
 See [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) and [SECURITY.md](SECURITY.md).
