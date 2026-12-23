@@ -1,0 +1,2 @@
+.panel { display: grid; gap: var(--w-space-5); min-width: 0; padding: var(--w-space-6); background: var(--w-surface); border: 1px solid #d5dedb; border-radius: 1rem; }
+.panel h2 { margin: 0; font-size: 1.25rem; }
