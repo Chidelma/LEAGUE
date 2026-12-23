@@ -39,7 +39,7 @@ func TestAnswers(t *testing.T) {
 func TestJSONUpload(t *testing.T) {
 	tests := map[string]string{
 		`{"content":"1,2\n3,4"}`: "1,2,3,4",
-		`{"content":"1,2\n3"}`:   "error parsing CSV: record on line 2: wrong number of fields",
+		`{"content":"1,2\n3"}`:   "error parsing CSV: line 2 does not have the same number of values as line 1",
 		`{"file":"matrix.csv"}`:  "invalid matrix: empty matrix",
 		`{"content":1`:           "error reading file: unexpected EOF",
 	}

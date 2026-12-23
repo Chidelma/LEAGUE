@@ -147,3 +147,13 @@ func TestInvalidInputs(t *testing.T) {
 		})
 	}
 }
+
+// TestUnevenLineMessage tests that a line of another length is named in plain words
+func TestUnevenLineMessage(t *testing.T) {
+	_, err := NewUpload(createTestRequest(t, "1,2\n3", "/echo")).Matrix()
+
+	want := "error parsing CSV: line 2 does not have the same number of values as line 1"
+	if err == nil || err.Error() != want {
+		t.Errorf("got error %v want %v", err, want)
+	}
+}
