@@ -1,0 +1,8 @@
+<section class="panel" aria-labelledby="form-title">
+  <h2 id="form-title">Your matrix</h2>
+  <w-file-upload label="CSV file" title="Drop a CSV file here" subtitle="One line for each row, a comma between numbers"
+    accept=".csv,text/csv,text/plain" show-size clearable on:change="calculator.choose($event)"></w-file-upload>
+  <w-select label="Operation" :value="calculator.operation" on:change="calculator.select($event)"
+    items='[{"title":"Echo: show the matrix","value":"echo"},{"title":"Invert: swap rows and columns","value":"invert"},{"title":"Flatten: one line","value":"flatten"},{"title":"Sum: add all numbers","value":"sum"},{"title":"Multiply: multiply all numbers","value":"multiply"}]'></w-select>
+  <w-btn variant="filled" block size="lg" on:click="calculator.run()">Calculate</w-btn>
+</section>

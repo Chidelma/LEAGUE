@@ -1,0 +1,7 @@
+.panel { display: grid; gap: var(--w-space-5); min-width: 0; padding: var(--w-space-6); background: var(--w-surface); border: 1px solid #d5dedb; border-radius: 1rem; }
+.panel h2 { margin: 0; font-size: 1.25rem; }
+.panel .w-table-grid { min-width: max-content; }
+.cells { width: 100%; font-family: var(--w-font-family-mono); font-variant-numeric: tabular-nums; }
+.cells td { text-align: center; }
+.hint { margin: 0; padding: var(--w-space-10) 0; text-align: center; color: var(--w-text-subtle); }
+.lines { max-height: 30rem; margin: 0; padding: var(--w-space-4); overflow: auto; font-family: var(--w-font-family-mono); }

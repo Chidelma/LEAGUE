@@ -1,0 +1,29 @@
+<section class="panel" aria-labelledby="result-title">
+  <h2 id="result-title">Result</h2>
+  <div aria-live="polite">
+    <logic :if="calculator.problem">
+      <w-alert type="error" variant="tonal" title="This did not work" :text="calculator.problem"></w-alert>
+    </logic>
+    <logic :else-if="calculator.rows.length">
+      <w-table gridlines="all" responsive="scroll">
+        <table class="cells" aria-label="Result">
+          <tbody>
+            <loop :for="row of calculator.rows">
+              <tr>
+                <loop :for="cell of row">
+                  <td>{cell}</td>
+                </loop>
+              </tr>
+            </loop>
+          </tbody>
+        </table>
+      </w-table>
+    </logic>
+    <logic :else-if="calculator.text">
+      <pre class="lines" role="region" aria-label="Result as text" tabindex="0">{calculator.text}</pre>
+    </logic>
+    <logic else>
+      <p class="hint">The result shows here.</p>
+    </logic>
+  </div>
+</section>
