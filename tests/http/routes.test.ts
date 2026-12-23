@@ -50,7 +50,7 @@ describe('matrix routes', () => {
     }
     const refused = await sendText('sum', '1,2\n3')
     expect(refused.status).toBe(400)
-    expect(await refused.json()).toEqual({ message: 'error parsing CSV: record on line 2: wrong number of fields' })
+    expect(await refused.json()).toEqual({ message: 'error parsing CSV: line 2 does not have the same number of values as line 1' })
   })
 
   test('accepts other sizes, line ends and spaces', async () => {
@@ -65,7 +65,7 @@ describe('matrix routes', () => {
 
   test.each([
     ['not square', '1,2,3\n4,5,6', 'invalid matrix: matrix must be square: got 2 rows and 3 columns\n'],
-    ['uneven', '1,2\n3', 'error parsing CSV: record on line 2: wrong number of fields\n'],
+    ['uneven', '1,2\n3', 'error parsing CSV: line 2 does not have the same number of values as line 1\n'],
     ['not a number', '1,2\na,4', 'invalid matrix: invalid integer at position [1,0]: a\n'],
     ['empty', '', 'invalid matrix: empty matrix\n'],
   ])('every route refuses a matrix that is %s', async (_name, content, message) => {

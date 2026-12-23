@@ -3,6 +3,7 @@ package matrix
 import (
 	"encoding/csv"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
@@ -43,10 +44,19 @@ func (u *Upload) records() ([][]string, error) {
 
 	records, err := csv.NewReader(file).ReadAll()
 	if err != nil {
-		return nil, fmt.Errorf("error parsing CSV: %w", err)
+		return nil, fmt.Errorf("error parsing CSV: %w", plain(err))
 	}
 
 	return records, nil
+}
+
+// plain says in everyday words that the lines do not have the same length
+func plain(err error) error {
+	var parse *csv.ParseError
+	if errors.As(err, &parse) && errors.Is(parse.Err, csv.ErrFieldCount) {
+		return fmt.Errorf("line %d does not have the same number of values as line 1", parse.Line)
+	}
+	return err
 }
 
 func (u *Upload) open() (io.ReadCloser, error) {

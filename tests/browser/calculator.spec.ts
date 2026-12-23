@@ -26,7 +26,7 @@ test('shows a clear message for a bad file', async ({ page }) => {
   await page.goto('/')
   await page.locator('input[type=file]').setInputFiles({ name: 'bad.csv', mimeType: 'text/csv', buffer: Buffer.from('1,2\n3') })
   await page.getByRole('button', { name: 'Calculate' }).click()
-  await expect(page.getByRole('alert')).toContainText('wrong number of fields')
+  await expect(page.getByRole('alert')).toContainText('does not have the same number of values')
   await page.screenshot({ path: 'dist/screenshots/problem-mobile.png', fullPage: true })
 })
 
